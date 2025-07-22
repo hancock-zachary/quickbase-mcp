@@ -135,6 +135,7 @@ celerybeat.pid
 *.sage.py
 
 # Environments
+# .env file contains the Quickbase API token and other sensitive information.
 .env
 .envrc
 .venv
