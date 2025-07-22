@@ -6,7 +6,13 @@
         <p>Download Python (version 12.0+) and Node.js, and add both to the system PATH.</p>
     <h3>.env file</h3>
         <p>The .env file, or environment variables, must contain information on the following Quickbase related values:</p>
-            <pre><code>REALM_HOSTNAME_QUICKBASE=<i>your-quickbase-hostname</i><br>API_KEY_QUICKBASE=<i>your-api-key</i><br>APP_ID_TFG_DB=<i>your-app-id</i><br>TABLE_ID_GRANTS_CHILDREN_FEDERAL=<i>table-id-1</i><br>TABLE_ID_GRANTS_CHILDREN_STATE=<i>table-id-2</i><br>TABLE_ID_GRANTS_PARENT=table-id-3<br>TABLE_ID_EXPERIENCES=<i>table-id-4</i></code></pre>
+<pre><code>REALM_HOSTNAME_QUICKBASE=<i>your-quickbase-hostname</i>
+API_KEY_QUICKBASE=<i>your-api-key</i>
+APP_ID_TFG_DB=<i>your-app-id</i>
+TABLE_ID_GRANTS_CHILDREN_FEDERAL=<i>table-id-1</i>
+TABLE_ID_GRANTS_CHILDREN_STATE=<i>table-id-2</i>
+TABLE_ID_GRANTS_PARENT=table-id-3
+TABLE_ID_EXPERIENCES=<i>table-id-4</i></code></pre>
         <p>Environment variables should be named as they appear above.</p>
     <h3>.venv folder</h3>
         <p>The .venv folder, or virtual environment, is created using <a href="https://docs.astral.sh/uv/">uv</a>. The following commands set up the environment with the correct dependencies. Open the terminal and run the following commands:</p>
