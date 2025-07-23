@@ -136,6 +136,7 @@ columns:
     - Takes an input of a list of integers.
     - Ex: [1, 2, 3]
         - This input would cause the program to only query for \"Date Created\", \"Date Modified\", and an ID number.
+    - '*' can be passed in. This value will cause all columns to be called.
 """
 top_doc = """
 top:
@@ -233,4 +234,13 @@ field_mappings = {
 
 
 #%%
-#
+# Column field ids
+column_field_values = [
+    1, 2, 3, 4, 5
+    , 10, 12, 13, 14, 15, 16, 17, 18, 19
+    , 22, 23, 24, 25, 26, 27, 29
+    , 41
+    , 64, 65, 66, 67, 68, 69
+    , 70, 71, 72, 73, 74, 75, 78, 79
+    , 80, 81, 84, 87, 93, 95, 96
+]
