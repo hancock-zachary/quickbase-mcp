@@ -8,17 +8,14 @@ from pathlib import Path
 import requests
 
 # Import documentation and field mappings from the other files.
-from grants_federal_children import function_documentation as grant_fed_child_def_doc
-from grants_federal_children import field_mappings as grant_fed_child_field_mapping
-
-from grants_state_children import function_documentation as grant_state_child_def_doc
-from grants_state_children import field_mappings as grant_state_child_field_mapping
-
-from grants_parent import function_documentation as grant_parent_def_doc
-from grants_parent import field_mappings as grant_parent_field_mapping
-
-from experiences import function_documentation as experiences_def_doc
 from experiences import field_mappings as experiences_field_mapping
+from experiences import function_documentation as experiences_def_doc
+from grants_federal_children import field_mappings as grant_fed_child_field_mapping
+from grants_federal_children import function_documentation as grant_fed_child_def_doc
+from grants_parent import field_mappings as grant_parent_field_mapping
+from grants_parent import function_documentation as grant_parent_def_doc
+from grants_state_children import field_mappings as grant_state_child_field_mapping
+from grants_state_children import function_documentation as grant_state_child_def_doc
 
 
 #%%
@@ -29,7 +26,7 @@ load_dotenv(dotenv_path=env_path)  # Load the .env file
 
 
 #%%
-#
+# Create a single class that can access many different Quickbase API endpoints.
 class QuickbaseAPI:
     """
     A class to handle Quickbase API operations for TFG data.
@@ -183,10 +180,7 @@ class QuickbaseAPI:
             , skip=skip
         )
 
-
-#%%
-# Initialize the QuickbaseAPI class
-qb_api = QuickbaseAPI()
+qb_api = QuickbaseAPI()  # Initialize the QuickbaseAPI class.
 
 
 #%%
@@ -195,7 +189,7 @@ mcp = FastMCP("Quickbase API", dependencies=["requests"])
 
 
 #%%
-# MCP tool wrappers that use the class methods
+# MCP tool wrappers that use the class methods.
 @mcp.tool()
 def grants_federal_children(lookup_field_label: int, lookup_method: str, lookup_value: str, 
                      columns: list = [3, 7, 8, 9, 10, 11, 12, 13, 16, 17, 19, 22, 24, 25, 26, 45, 46, 47, 53, 55, 56, 57, 59, 62, 77, 82, 85, 125, 132, 148, 152, 153, 181, 186, 188, 194, 196, 210, 215, 216, 232],
@@ -234,6 +228,6 @@ def experiences(lookup_field_label: int, lookup_method: str, lookup_value: str,
 
 
 #%%
-#
+# Run MCP when document is run standalone.
 if __name__ == "__main__":
     mcp.run()

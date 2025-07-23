@@ -38,10 +38,14 @@ TABLE_ID_EXPERIENCES=<i>table-id-4</i></code></pre>
 <h2>MCP Server</h2>
     <h3>Development Environment</h3>
         <p>A dev environment can be set up by running the following command:</p>
+            <pre><code>cd quickbase-mcp</code></pre>
+            <pre><code>.venv/Scripts/activate</code></pre>
             <pre><code>uv run mcp dev source/main.py</code></pre>
         <p>It is recommended to test the code in the dev environment prior to running the MCP server.</p>
     <h3>Run MCP Server</h3>
         <p>To run the MCP server, use the following commands in the terminal:</p>
+            <pre><code>cd quickbase-mcp</code></pre>
+            <pre><code>.venv/Scripts/activate</code></pre>
             <pre><code>uv run mcp install source/main.py</code></pre>
         <p>This will start the MCP server and make the tools available for use.</p>
 
