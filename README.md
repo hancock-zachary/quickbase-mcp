@@ -28,21 +28,21 @@ TABLE_ID_EXPERIENCES=<i>table-id-4</i></code></pre>
     <p>All code is in the <code>source</code> folder. The code is organized into modules that correspond to the Quickbase tables.</p>
     <h3>Modules</h3>
         <ul>
-            <li><code>grants_federal_children.py</code> - Accesses the "Grants (Children) Federal" table.</li>
-            <li><code>grants_federal_state.py</code> - Accesses the "Grants (Children) State" table.</li>
-            <li><code>grants_parent.py</code> - Accesses the "Grants (Parent)" table.</li>
-            <li><code>experiences.py</code> - Accesses the "Experiences" table.</li>
+            <li><code>grants_federal_children.py</code> - Contains documentation on the "Grants (Children) Federal" table.</li>
+            <li><code>grants_federal_state.py</code> - Contains documentation on the "Grants (Children) State" table.</li>
+            <li><code>grants_parent.py</code> - Contains documentation on the "Grants (Parent)" table.</li>
+            <li><code>experiences.py</code> - Contains documentation on the "Experiences" table.</li>
+            <li><code>main.py</code> - Contains the main class that interacts with the Quickbase API and MCP tools.</li>
         </ul>
 
 <h2>MCP Server</h2>
     <h3>Development Environment</h3>
         <p>A dev environment can be set up by running the following command:</p>
-            <pre><code>uv run mcp dev source/experiences.py</code></pre>
-        <p>To run the dev environment with another module, replace <code>experiences.py</code> with the desired module name. It is recommended to test the code in the dev environment prior to running the MCP server.</p>
+            <pre><code>uv run mcp dev source/main.py</code></pre>
+        <p>It is recommended to test the code in the dev environment prior to running the MCP server.</p>
     <h3>Run MCP Server</h3>
         <p>To run the MCP server, use the following commands in the terminal:</p>
-            <pre><code>uv run mcp install source/experiences.py</code></pre>
-        <p>Replace <code>experiences.py</code> with the desired module name to install that specific module.</p>
+            <pre><code>uv run mcp install source/main.py</code></pre>
         <p>This will start the MCP server and make the tools available for use.</p>
 
 <h2>Claude</h2>
