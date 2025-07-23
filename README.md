@@ -2,11 +2,11 @@
     <p>Model Context Protocol server that connects to TFG Quickbase realm and databases.</p>
 
 <h2>Set Up</h2>
-    <h3>Python and Node.js</h3>
-        <p>Download Python (version 12.0+) and Node.js, and add both to the system PATH.</p>
+    <h3>Languages</h3>
+        <p>Download Python (version 12.0) and Node.js, and add both to the system PATH.</p>
     <h3>.env file</h3>
         <p>The .env file, or environment variables, must contain information on the following Quickbase related values:</p>
-<pre><code>REALM_HOSTNAME_QUICKBASE=<i>your-quickbase-hostname</i>
+<pre><code>REALM_HOSTNAME_QUICKBASE=<i>quickbase-realm-hostname</i>
 API_KEY_QUICKBASE=<i>your-api-key</i>
 APP_ID_TFG_DB=<i>your-app-id</i>
 TABLE_ID_GRANTS_CHILDREN_FEDERAL=<i>table-id-1</i>
@@ -14,6 +14,9 @@ TABLE_ID_GRANTS_CHILDREN_STATE=<i>table-id-2</i>
 TABLE_ID_GRANTS_PARENT=table-id-3
 TABLE_ID_EXPERIENCES=<i>table-id-4</i></code></pre>
         <p>Environment variables should be named as they appear above.</p>
+        <p>Most of the Quickbase environment variables can be found from the url of any table found on the TFG Quickbase website.</p>
+        <ul><li>https://<mark>quickbase-realm-hostname</mark>.quickbase.com/nav/app/<mark>your-app-id</mark>/table/<mark>table-id-n</mark></li></ul>
+        <p>Quickbase API tokens can be created or located on the Quickbase webpage under <i>Quickbase > My Preferences > My User Information > Manage User Tokens</i></p>
     <h3>.venv folder</h3>
         <p>The .venv folder, or virtual environment, is created using <a href="https://docs.astral.sh/uv/">uv</a>. The following commands set up the environment with the correct dependencies. Open the terminal and run the following commands:</p>
             <pre><code>uv init quickbase-mcp</code></pre>
@@ -32,17 +35,34 @@ TABLE_ID_EXPERIENCES=<i>table-id-4</i></code></pre>
         </ul>
 
 <h2>MCP Server</h2>
-    <p>To run the MCP server, use the following commands in the terminal:</p>
-        <pre><code>uv run mcp install source/experiences.py</code></pre>
-    <p>Replace <code>experiences.py</code> with the desired module name to install that specific module.</p>
-    <p>This will start the MCP server and make the tools available for use.</p>
-    <h3>Dev Environment</h3>
+    <h3>Development Environment</h3>
         <p>A dev environment can be set up by running the following command:</p>
             <pre><code>uv run mcp dev source/experiences.py</code></pre>
-        <p>To run the dev environment with another module, replace <code>experiences.py</code> with the desired module name.</p>
+        <p>To run the dev environment with another module, replace <code>experiences.py</code> with the desired module name. It is recommended to test the code in the dev environment prior to running the MCP server.</p>
+    <h3>Run MCP Server</h3>
+        <p>To run the MCP server, use the following commands in the terminal:</p>
+            <pre><code>uv run mcp install source/experiences.py</code></pre>
+        <p>Replace <code>experiences.py</code> with the desired module name to install that specific module.</p>
+        <p>This will start the MCP server and make the tools available for use.</p>
 
 <h2>Claude</h2>
     <p>Note that the MCP server is designed to work with <a href="https://claude.ai/download">Claude Desktop</a>.</p>
     <p>The MCP tools coded here can be accessed through the MCP server, and Claude can use these tools to interact with the Quickbase data.</p>
     <p>To verify that the MCP server is running correctly, open Claude, navigate to <i>Settings</i> > <i>Developer</i>, and you should see under the <i>Local MCP Server</i> section that the added servers are running.</p>
     <p>In the event that the MCP server is not running, close Claude desktop and restart it. Make sure to force a restart through the Windows Task Manager. This reboot will ensure that the MCP server is properly connected.</p>
+
+<h2>Additional Resources</h2>
+    <p>Links to download resources needed for the program:</p>
+        <ul>
+            <li><a href="https://claude.ai/download">Claude Desktop</a></li>
+            <li><a href="https://www.python.org/downloads/">Python</a></li>
+            <li><a href="https://nodejs.org/en/download">Node.js</a></li>
+        </ul>
+    <p>For additional documentation and information check the following resources:</p>
+        <ul>
+            <li><a href="https://docs.astral.sh/uv/">uv Documentation</a></li>
+            <li><a href="https://github.com/modelcontextprotocol/python-sdk">Model Context Protocol Python SDK</a></li>
+            <li><a href="https://developer.quickbase.com/">Quickbase JSON RESTful API</a></li>
+            <li><a href="https://helpv2.quickbase.com/hc/en-us/articles/4418310927892-Welcome-to-the-Quickbase-API-Guide">Quickbase API Guide</a></li>
+            <li><a href="https://helpv2.quickbase.com/hc/en-us/articles/4418287644308-Components-of-a-Query">Quickbase Query Language</a></li>
+        </ul>
