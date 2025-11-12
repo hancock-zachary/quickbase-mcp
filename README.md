@@ -63,6 +63,7 @@ TABLE_ID_EXPERIENCES=<i>table-id-4</i></code></pre>
         <pre><code>uv venv</code></pre>
         <pre><code>uv add "mcp[cli]"</code></pre>
         <pre><code>uv add requests</code></pre>
+        <pre><code>uv add python-dotenv</code></pre>
 
 <h2>Code</h2>
     <p>All code is in the <code>source</code> folder. The code is organized into modules that correspond to the Quickbase tables.</p>
