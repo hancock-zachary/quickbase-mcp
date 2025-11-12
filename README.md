@@ -7,8 +7,9 @@ These instructions are valid only for Windows machines.</p>
         <li>Install Python and Node.js (see <a href="#languages">Languages section</a>)</li>
         <li>Clone this repository to your local machine</li>
         <li>Create your .env file (see <a href="#env-file">.env file section</a>)</li>
-        <li>Set up the virtual environment (see <a href="#venv-folder">.venv folder section</a>)</li>
-        <li>Run the MCP server (see <a href="#run-mcp-server">Run MCP Server section</a>)</li>
+        <li>Run the <pre><code>setup.bat</code></pre> file.
+        <!--<li>Set up the virtual environment (see <a href="#venv-folder">.venv folder section</a>)</li>-->
+        <!--<li>Run the MCP server (see <a href="#run-mcp-server">Run MCP Server section</a>)</li>-->
         <li>Open Claude Desktop to start using the tools</li>
     </ol>
 
