@@ -58,13 +58,12 @@ TABLE_ID_EXPERIENCES=<i>table-id-4</i></code></pre>
         <p>Quickbase API tokens can be created or located on the Quickbase webpage under <i>Quickbase > My Preferences > My User Information > Manage User Tokens</i></p>
     <h3>Running Setup</h3>
         <p>Once you have created your .env file, you can run the automated setup script to install all dependencies and configure the MCP server.</p>
-    
         <h4>Option 1: Double-click (Easiest)</h4>
             <p>Simply double-click the <code>setup.bat</code> file in File Explorer. A terminal window will open and guide you through the installation process.</p>
         <h4>Option 2: From Command Prompt</h4>
             <p>Open Command Prompt and run:</p>
             <pre><code>cd path\to\quickbase-mcp
-    setup.bat</code></pre>
+setup.bat</code></pre>
         <h4>What the setup script does:</h4>
             <ul>
                 <li>Verifies Python and Node.js are installed correctly</li>
