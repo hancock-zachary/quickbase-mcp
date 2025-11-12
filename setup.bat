@@ -57,9 +57,8 @@ uv add python-dotenv
 
 REM Install MCP server
 echo.
-echo Installing MCP server...
-.venv\Scripts\activate
-uv run mcp install source/main.py
+echo Installing MCP server to Claude Desktop...
+call .venv\Scripts\activate.bat && uv run mcp install source/main.py
 
 echo.
 echo ========================================
