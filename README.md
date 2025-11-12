@@ -14,7 +14,7 @@
             <pre><code>python --version</code></pre>
             <li>Node.js</li>
             <pre><code>node --version
-            npm --version</code></pre>
+npm --version</code></pre>
         </ul>
     <h3>.env file</h3>
         <p>The .env file, or environment variables, must contain information on the following Quickbase related values:</p>
