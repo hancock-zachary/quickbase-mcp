@@ -1,5 +1,24 @@
 <h1>quickbase-mcp</h1>
-    <p>Model Context Protocol server that connects to TFG Quickbase realm and databases.</p>
+    <p>Model Context Protocol server that connects to TFG Quickbase realm and databases.
+These instructions are valid only for Windows machines.</p>
+
+<h2>Quick Start</h2>
+    <ol>
+        <li>Install Python and Node.js (see <a href="#languages">Languages section</a>)</li>
+        <li>Clone this repository</li>
+        <li>Create your .env file (see <a href="#env-file">.env file section</a>)</li>
+        <li>Set up the virtual environment (see <a href="#venv-folder">.venv folder section</a>)</li>
+        <li>Run the MCP server (see <a href="#run-mcp-server">Run MCP Server section</a>)</li>
+        <li>Open Claude Desktop to start using the tools</li>
+    </ol>
+
+<h2>Prerequisites</h2>
+    <ul>
+        <li>Python 3.8 or higher</li>
+        <li>Node.js 18 or higher</li>
+        <li>Claude Desktop application</li>
+        <li>TFG Quickbase account with API access</li>
+    </ul>
 
 <h2>Set Up</h2>
     <h3>Languages</h3>
@@ -12,9 +31,13 @@
         <ul>
             <li>Python</li>
             <pre><code>python --version</code></pre>
+            <p><strong>Expected output:</strong> <code>Python 3.8.0</code> or higher</p>
             <li>Node.js</li>
             <pre><code>node --version
 npm --version</code></pre>
+        <p><strong>Expected output:</strong> <code>v18.0.0</code> or higher for Node.js, <code>9.0.0</code> or higher for npm</p>
+        </ul>
+        <p><strong>Troubleshooting:</strong> If you see "command not found" or "'python' is not recognized", the software isn't installed or isn't in your PATH. Make sure to check "Add to PATH" during installation and restart your terminal.</p>
         </ul>
     <h3>.env file</h3>
         <p>The .env file, or environment variables, must contain information on the following Quickbase related values:</p>
@@ -23,18 +46,20 @@ API_KEY_QUICKBASE=<i>your-api-key</i>
 APP_ID_TFG_DB=<i>your-app-id</i>
 TABLE_ID_GRANTS_CHILDREN_FEDERAL=<i>table-id-1</i>
 TABLE_ID_GRANTS_CHILDREN_STATE=<i>table-id-2</i>
-TABLE_ID_GRANTS_PARENT=table-id-3
+TABLE_ID_GRANTS_PARENT=<i>table-id-3</i>
 TABLE_ID_EXPERIENCES=<i>table-id-4</i></code></pre>
         <p>Environment variables should be named as they appear above.</p>
         <p>Most of the Quickbase environment variables can be found from the url of any table found on the TFG Quickbase website.</p>
         <ul><li>https://<mark>quickbase-realm-hostname</mark>.quickbase.com/nav/app/<mark>your-app-id</mark>/table/<mark>table-id-n</mark></li></ul>
         <p>Quickbase API tokens can be created or located on the Quickbase webpage under <i>Quickbase > My Preferences > My User Information > Manage User Tokens</i></p>
     <h3>.venv folder</h3>
-        <p>The .venv folder, or virtual environment, is created using <a href="https://docs.astral.sh/uv/">uv</a>. The following commands set up the environment with the correct dependencies. Open the terminal and run the following commands:</p>
-            <pre><code>uv init quickbase-mcp</code></pre>
-            <pre><code>cd quickbase-mcp</code></pre>
-            <pre><code>uv add "mcp[cli]"</code></pre>
-            <pre><code>uv add requests</code></pre>
+        <p>The .venv folder, or virtual environment, is created using <a href="https://docs.astral.sh/uv/">uv</a>. First, install uv:</p>
+        <pre><code>pip install uv</code></pre>
+        <p>Then navigate to the quickbase-mcp directory and set up the environment with the correct dependencies:</p>
+        <pre><code>cd quickbase-mcp</code></pre>
+        <pre><code>uv venv</code></pre>
+        <pre><code>uv add "mcp[cli]"</code></pre>
+        <pre><code>uv add requests</code></pre>
 
 <h2>Code</h2>
     <p>All code is in the <code>source</code> folder. The code is organized into modules that correspond to the Quickbase tables.</p>
