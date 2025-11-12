@@ -3,7 +3,19 @@
 
 <h2>Set Up</h2>
     <h3>Languages</h3>
-        <p>Download Python (version 12.0) and Node.js, and add both to the system PATH.</p>
+        <p>Download the following packages and add both to the system PATH.</p>
+        <ul>
+            <li><a href="https://www.python.org/downloads/">Python</a></li>
+            <li><a href="https://nodejs.org/en/download">Node.js</a></li>
+        </ul>
+        <p>To verify that Python and Node.js are installed correctly, open the terminal and enter the following commands.</p>
+        <ul>
+            <li>Python</li>
+            <pre><code>python --version</code></pre>
+            <li>Node.js</li>
+            <pre><code>node --version</code></pre>
+            <pre><code>npm --version</code></pre>
+        </ul>
     <h3>.env file</h3>
         <p>The .env file, or environment variables, must contain information on the following Quickbase related values:</p>
 <pre><code>REALM_HOSTNAME_QUICKBASE=<i>quickbase-realm-hostname</i>
