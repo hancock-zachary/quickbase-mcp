@@ -56,6 +56,25 @@ TABLE_ID_EXPERIENCES=<i>table-id-4</i></code></pre>
         <p>Most of the Quickbase environment variables can be found from the url of any table found on the TFG Quickbase website.</p>
         <ul><li>https://<mark>quickbase-realm-hostname</mark>.quickbase.com/nav/app/<mark>your-app-id</mark>/table/<mark>table-id-n</mark></li></ul>
         <p>Quickbase API tokens can be created or located on the Quickbase webpage under <i>Quickbase > My Preferences > My User Information > Manage User Tokens</i></p>
+    <h3>Running Setup</h3>
+        <p>Once you have created your .env file, you can run the automated setup script to install all dependencies and configure the MCP server.</p>
+    
+        <h4>Option 1: Double-click (Easiest)</h4>
+            <p>Simply double-click the <code>setup.bat</code> file in File Explorer. A terminal window will open and guide you through the installation process.</p>
+        <h4>Option 2: From Command Prompt</h4>
+            <p>Open Command Prompt and run:</p>
+            <pre><code>cd path\to\quickbase-mcp
+    setup.bat</code></pre>
+        <h4>What the setup script does:</h4>
+            <ul>
+                <li>Verifies Python and Node.js are installed correctly</li>
+                <li>Checks for your .env file</li>
+                <li>Installs the uv package manager</li>
+                <li>Creates a virtual environment</li>
+                <li>Installs all required dependencies (mcp, requests, python-dotenv)</li>
+                <li>Installs the MCP server to Claude Desktop</li>
+            </ul>
+        <p><strong>After setup completes:</strong> Close Claude Desktop completely (check Windows Task Manager to ensure it's fully closed), then restart Claude Desktop. The Quickbase MCP server should now be available.</p>
     <h3>.venv folder</h3>
         <p>The .venv folder, or virtual environment, is created using <a href="https://docs.astral.sh/uv/">uv</a>. First, install uv:</p>
         <pre><code>pip install uv</code></pre>
