@@ -63,12 +63,12 @@ setup.bat
 ```
 
 The script will:
-- ✓ Verify Python and Node.js installations
-- ✓ Check for your .env file
-- ✓ Install the uv package manager
-- ✓ Create a virtual environment
-- ✓ Install all dependencies
-- ✓ Configure the MCP server in Claude Desktop
+- Verify Python and Node.js installations
+- Check for your .env file
+- Install the uv package manager
+- Create a virtual environment
+- Install all dependencies
+- Configure the MCP server in Claude Desktop
 
 ### 4. Restart Claude Desktop
 
@@ -80,7 +80,7 @@ In Claude Desktop:
 1. Go to **Settings** → **Developer**
 2. Under **Local MCP Server**, verify the Quickbase server is running
 
-✅ **You're ready!** Try asking Claude: *"Show me all federal grants in the Quickbase database"*
+✅ **You're ready!** Try asking Claude: *"Provide me with a brief summary of the BUILD program and tell me all the experiences TFG has had with the program. Pull this data from the Quickbase database."*
 
 ---
 
