@@ -1,10 +1,13 @@
 #%%
 # Import modules and libraries.
-from dotenv import load_dotenv  # To read variables from the .env file
+# Import first-party libraries.
 import json
-from mcp.server.fastmcp import FastMCP
 import os
 from pathlib import Path
+
+# Import third-party libraries.
+from dotenv import load_dotenv  # To read variables from the .env file
+from mcp.server.fastmcp import FastMCP
 import requests
 
 # Import documentation and field mappings from the other files.
@@ -69,7 +72,10 @@ class QuickbaseAPI:
             , "experiences": experiences_columns
         }
     
-    def _resolve_columns(self, columns, table_type: str):
+    def _resolve_columns(self
+                         , columns
+                         , table_type: str
+                         ):
         """
         Resolve columns parameter - if \'*\', \' \', or \'\', return all columns for the table type.
         """
@@ -80,7 +86,11 @@ class QuickbaseAPI:
         else:
             raise ValueError("columns parameter must be either '*' or a list of column IDs")
     
-    def _validate_inputs(self, lookup_field_label: int, lookup_method: str, columns: list) -> str:
+    def _validate_inputs(self
+                         , lookup_field_label: int
+                         , lookup_method: str
+                         , columns: list
+                         ) -> str:
         """
         Validate common inputs for all query methods.
         """
@@ -94,7 +104,16 @@ class QuickbaseAPI:
         
         return lookup_method
     
-    def _query_table(self, table_id: str, table_type: str, lookup_field_label: int, lookup_method: str, lookup_value: str, columns: list, top: int = 50, skip: int = 0) -> dict:
+    def _query_table(self
+                     , table_id: str
+                     , table_type: str
+                     , lookup_field_label: int
+                     , lookup_method: str
+                     , lookup_value: str
+                     , columns: list
+                     , top: int = 50
+                     , skip: int = 0
+                     ) -> dict:
         """
         Generic method to query any Quickbase table.
         """
@@ -107,17 +126,17 @@ class QuickbaseAPI:
         # Build POST request
         url = "https://api.quickbase.com/v1/records/query"
         headers = {
-            "Content-Type": "application/json",
-            "QB-Realm-Hostname": self.realm_hostname,
-            "User-Agent": "{User-Agent}",
-            "Authorization": f"QB-USER-TOKEN {self.api_key}"
+            "Content-Type": "application/json"
+            , "QB-Realm-Hostname": self.realm_hostname
+            , "User-Agent": "{User-Agent}"
+            , "Authorization": f"QB-USER-TOKEN {self.api_key}"
         }
         parameters = {"appId": self.app_id}
         body = {
-            "from": table_id,
-            "select": resolved_columns,
-            "where": f"{{{lookup_field_label}.{lookup_method}.{lookup_value}}}",
-            "options": {"top": top, "skip": skip}
+            "from": table_id
+            , "select": resolved_columns
+            , "where": f"{{{lookup_field_label}.{lookup_method}.{lookup_value}}}"
+            , "options": {"top": top, "skip": skip}
         }
         
         # Request data from the Quickbase API
@@ -143,14 +162,19 @@ class QuickbaseAPI:
             transformed_data.append(transformed_record)
         
         return {
-            'data': transformed_data,
-            'fields': response_dict.get('fields', []),
-            'metadata': response_dict.get('metadata', {})
+            'data': transformed_data
+            , 'fields': response_dict.get('fields', [])
+            , 'metadata': response_dict.get('metadata', {})
         }
     
-    def query_grants_federal_children(self, lookup_field_label: int, lookup_method: str, lookup_value: str
+    def query_grants_federal_children(self
+                                      , lookup_field_label: int
+                                      , lookup_method: str
+                                      , lookup_value: str
                                       , columns: list = [3, 7, 8, 10, 11, 46, 47, 53, 55, 56, 57, 59, 62, 77, 82, 125, 132, 153, 232]
-                                      , top: int = 50, skip: int = 0):
+                                      , top: int = 50
+                                      , skip: int = 0
+                                      ):
         """Access the TFG research data within the Quickbase \"Grants (Children) Federal\" table."""
         return self._query_table(
             table_id=self.table_id_grants_federal_children
@@ -163,9 +187,14 @@ class QuickbaseAPI:
             , skip=skip
         )
 
-    def query_grants_state_children(self, lookup_field_label: int, lookup_method: str, lookup_value: str
+    def query_grants_state_children(self
+                                    , lookup_field_label: int
+                                    , lookup_method: str
+                                    , lookup_value: str
                                     , columns: list = [3, 10, 13, 14, 15, 18, 22, 23, 26, 41, 64, 66, 67, 68, 71, 78, 87, 93, 95, 96]
-                                    , top: int = 50, skip: int = 0):
+                                    , top: int = 50
+                                    , skip: int = 0
+                                    ):
         """Access the TFG state grants data within the Quickbase \"Grants (Children) State\" table."""
         return self._query_table(
             table_id=self.table_id_grants_state_children
@@ -178,9 +207,14 @@ class QuickbaseAPI:
             , skip=skip
         )
 
-    def query_grants_parent(self, lookup_field_label: int, lookup_method: str, lookup_value: str
+    def query_grants_parent(self
+                            , lookup_field_label: int
+                            , lookup_method: str
+                            , lookup_value: str
                             , columns: list = [3, 6, 9, 10, 15, 16, 21, 22, 23, 35, 42, 44, 45, 46, 53, 55, 56]
-                            , top: int = 50, skip: int = 0):
+                            , top: int = 50
+                            , skip: int = 0
+                            ):
         """Access the TFG experience data within the Quickbase \"Grants (Parent)\" table."""
         return self._query_table(
             table_id=self.table_id_grants_parent
@@ -193,9 +227,14 @@ class QuickbaseAPI:
             , skip=skip
         )
 
-    def query_experiences(self, lookup_field_label: int, lookup_method: str, lookup_value: str
+    def query_experiences(self
+                          , lookup_field_label: int
+                          , lookup_method: str
+                          , lookup_value: str
                           , columns: list = [3, 97, 98, 99, 100, 139, 157, 160, 162, 173, 174, 232]
-                          , top: int = 50, skip: int = 0):
+                          , top: int = 50
+                          , skip: int = 0
+                          ):
         """Access the TFG experience data within the Quickbase \"Experiences\" table."""
         return self._query_table(
             table_id=self.table_id_experiences
@@ -219,36 +258,52 @@ mcp = FastMCP("Quickbase API", dependencies=["requests"])
 #%%
 # MCP tool wrappers that use the class methods.
 @mcp.tool()
-def grants_federal_children(lookup_field_label: int, lookup_method: str, lookup_value: str, 
-                     columns: list = [3, 7, 8, 9, 10, 11, 12, 13, 16, 17, 19, 22, 24, 25, 26, 45, 46, 47, 53, 55, 56, 57, 59, 62, 77, 82, 85, 125, 132, 148, 152, 153, 181, 186, 188, 194, 196, 210, 215, 216, 232],
-                     top: int = 50, skip: int = 0) -> dict:
+def grants_federal_children(lookup_field_label: int
+                            , lookup_method: str
+                            , lookup_value: str
+                            , columns: list = [3, 7, 8, 9, 10, 11, 12, 13, 16, 17, 19, 22, 24, 25, 26, 45, 46, 47, 53, 55, 56, 57, 59, 62, 77, 82, 85, 125, 132, 148, 152, 153, 181, 186, 188, 194, 196, 210, 215, 216, 232]
+                            , top: int = 50
+                            , skip: int = 0
+                            ) -> dict:
     f"""
     {qb_api.documentation.get("grants_federal_children")}
     """
     return qb_api.query_grants_federal_children(lookup_field_label, lookup_method, lookup_value, columns, top, skip)
 
 @mcp.tool()
-def grants_state_children(lookup_field_label: int, lookup_method: str, lookup_value: str, 
-                     columns: list = [3, 10, 13, 14, 15, 18, 22, 23, 26, 41, 64, 66, 67, 68, 71, 73, 74, 75, 78, 87, 93, 95, 96],
-                     top: int = 50, skip: int = 0) -> dict:
+def grants_state_children(lookup_field_label: int
+                          , lookup_method: str
+                          , lookup_value: str
+                          , columns: list = [3, 10, 13, 14, 15, 18, 22, 23, 26, 41, 64, 66, 67, 68, 71, 73, 74, 75, 78, 87, 93, 95, 96]
+                          , top: int = 50
+                          , skip: int = 0
+                          ) -> dict:
     f"""
     {qb_api.documentation.get("grants_state_children")}
     """
     return qb_api.query_grants_state_children(lookup_field_label, lookup_method, lookup_value, columns, top, skip)
 
 @mcp.tool()
-def grants_parent(lookup_field_label: int, lookup_method: str, lookup_value: str, 
-                     columns: list = [3, 6, 9, 10, 15, 16, 21, 22, 23, 35, 42, 44, 45, 46, 53, 54, 55, 56],
-                     top: int = 50, skip: int = 0) -> dict:
+def grants_parent(lookup_field_label: int
+                  , lookup_method: str
+                  , lookup_value: str
+                  , columns: list = [3, 6, 9, 10, 15, 16, 21, 22, 23, 35, 42, 44, 45, 46, 53, 54, 55, 56]
+                  , top: int = 50
+                  , skip: int = 0
+                  ) -> dict:
     f"""
     {qb_api.documentation.get("grants_parent")}
     """
     return qb_api.query_grants_parent(lookup_field_label, lookup_method, lookup_value, columns, top, skip)
 
 @mcp.tool()
-def experiences(lookup_field_label: int, lookup_method: str, lookup_value: str, 
-                     columns: list = [3, 97, 98, 99, 100, 139, 157, 160, 162, 173, 174, 232],
-                     top: int = 50, skip: int = 0) -> dict:
+def experiences(lookup_field_label: int
+                , lookup_method: str
+                , lookup_value: str
+                , columns: list = [3, 97, 98, 99, 100, 139, 157, 160, 162, 173, 174, 232]
+                , top: int = 50
+                , skip: int = 0
+                ) -> dict:
     f"""
     {qb_api.documentation.get("experiences")}
     """

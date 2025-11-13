@@ -54,6 +54,12 @@ lookup_field_label:
         - 54 -> Label: \"Maximum Application Due Date (Prev + Current FY)\" |   Type: Date
         - 55 -> Label: \"Maximum TFG ID#\"                                  |   Type: Numeric
         - 56 -> Label: \"Most Recent Grant\"                                |   Type: Multi-select Text
+        - 57 -> Label: \"Most Recent (State)\"                              |   Type: Multi-select Text
+        - 58 -> Label: \"Maximum Record ID# (State)\"                       |   Type: Numeric
+        - 60 -> Label: \"Average Solicitation Month\"                       |   Type: Numeric
+        - 61 -> Label: \"Average Solicitation Day\"                         |   Type: Numeric
+        - 62 -> Label: \"Anticipated Solicitation Date (Next Year)\"        |   Type: Formula - Date
+        - 63 -> Label: \"# of Grant records\"                               |   Type: Numeric
 """
 lookup_method_doc = """
 lookup_method:
@@ -234,6 +240,12 @@ field_mappings = {
     , "54" : "Maximum Application Due Date (Prev + Current FY)"
     , "55" : "Maximum TFG ID#"
     , "56" : "Most Recent Grant"
+    , "57" : "Most Recent (State)"
+    , "58" : "Maximum Record ID# (State)"
+    , "60" : "Average Solicitation Month"
+    , "61" : "Average Solicitation Day"
+    , "62" : "Anticipated Solicitation Date (Next Year)"
+    , "63" : "# of Grant records"
 }
 
 
@@ -245,5 +257,6 @@ column_field_values = [
     , 20, 21, 22, 23, 26, 29
     , 30, 35, 36, 37, 38, 39
     , 40, 41, 42, 43, 44, 45, 46, 47, 48, 49
-    , 50, 51, 52, 53, 54, 55, 56
+    , 50, 51, 52, 53, 54, 55, 56, 57, 58
+    , 60, 61, 62, 63
 ]

@@ -227,6 +227,14 @@ lookup_field_label:
         - 382 -> Label: \"Grant - Parent - Record ID#\"                             |   Type: Numeric
         - 384 -> Label: \"Status\"                                                  |   Type: Text - Multiple Choice
         - 385 -> Label: \"General Post Award Management\"                           |   Type: Checkbox
+        - 386 -> Label: \"Related Grant5 - Grant\"                                  |   Type: Text
+        - 387 -> Label: \"Historic Preservation\"                                   |   Type: Checkbox
+        - 388 -> Label: \"Maximum Related Grant5\"                                  |   Type: Numeric
+        - 394 -> Label: \"Detailed Summary Formula\"                                |   Type: Formula - Text
+        - 399 -> Label: \"Project Description\"                                     |   Type: Text
+        - 401 -> Label: \"Services Provided\"                                       |   Type: Formula - Multi-select Text
+        - 405 -> Label: \"Grant Status\"                                            |   Type: Text
+        - 406 -> Label: \"Grant\"                                                   |   Type: Text
 """
 lookup_method_doc = """
 lookup_method:
@@ -580,6 +588,14 @@ field_mappings = {
     , "382" : "Grant - Parent - Record ID#"
     , "384" : "Status"
     , "385" : "General Post Award Management"
+    , "386" : "Related Grant5 - Grant"
+    , "387" : "Historic Preservation"
+    , "388" : "Maximum Related Grant5"
+    , "394" : "Detailed Summary Formula"
+    , "399" : "Project Description"
+    , "401" : "Services Provided"
+    , "405" : "Grant Status"
+    , "406" : "Grant"
 }
 
 
@@ -623,5 +639,7 @@ column_field_values = [
     , 350, 351, 352, 353, 354, 357, 358, 359
     , 360, 361, 362, 363, 364, 365, 366, 367
     , 374, 375, 376, 377, 378, 379
-    , 380, 381, 382, 384, 385
+    , 380, 381, 382, 384, 385, 386, 387, 388
+    , 394, 399
+    , 401, 405, 406
 ]

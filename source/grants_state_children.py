@@ -52,6 +52,12 @@ lookup_field_label:
         - 93 -> Label: \"Total Funding\"                            |   Type: Text
         - 95 -> Label: \"Parent - Record ID#\"                      |   Type: Numeric
         - 96 -> Label: \"Anticipated Due Date\"                     |   Type: Text - Multiple Choice
+        - 98 -> Label: \"Parent - Maximum TFG ID#\"                 |   Type: Numeric
+        - 99 -> Label: \"Maximum Related Grant5\"                   |   Type: Numeric
+        - 100 -> Label: \"Anticipated Solicitation Released\"       |   Type: Text - Multiple Choice
+        - 103 -> Label: \"Related Experience\"                      |   Type: Numeric
+        - 105 -> Label: \"Calendar Year\"                           |   Type: Text - Multiple Choice
+        - 106 -> Label: \"Detailed Summary Formula\"                |   Type: Formula - Text
 """
 lookup_method_doc = """
 lookup_method:
@@ -230,6 +236,12 @@ field_mappings = {
     , "93" : "Total Funding"
     , "95" : "Parent - Record ID#"
     , "96" : "Anticipated Due Date"
+    , "98" : "Parent - Maximum TFG ID#"
+    , "99" : "Maximum Related Grant5"
+    , "100" : "Anticipated Solicitation Released"
+    , "103" : "Related Experience"
+    , "105" : "Calendar Year"
+    , "106" : "Detailed Summary Formula"
 }
 
 
@@ -242,5 +254,6 @@ column_field_values = [
     , 41
     , 64, 65, 66, 67, 68, 69
     , 70, 71, 72, 73, 74, 75, 78, 79
-    , 80, 81, 84, 87, 93, 95, 96
+    , 80, 81, 84, 87, 93, 95, 96, 98, 99
+    , 100, 103, 105, 106
 ]
