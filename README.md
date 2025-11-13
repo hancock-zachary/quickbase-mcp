@@ -21,6 +21,13 @@ These instructions are valid only for Windows machines.</p>
         <li>TFG Quickbase account with API access</li>
     </ul>
 
+<h2>Quick Setup</h2>
+    <p>In the event that Python, Node.js, and the GitHub repo are correctly installed or cloned onto the running machine, users can run the <code>setup.bat</code> file to quickly download module dependencies and set up the MCP server.</p>
+    <p>To run the code enter the following command into a Windows PowerShell terminal.</p>
+    <pre><code>cd quickbase-mcp</code></pre>
+    <pre><code>.\setup.bat</code></pre>
+    <p>Follow the instructions printed out into the terminal.</p>
+
 <h2>Set Up</h2>
     <h3>Clone Repository</h3>
         <p>First, clone this repository to your local machine:</p>
