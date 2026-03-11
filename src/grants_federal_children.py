@@ -24,7 +24,7 @@ lookup_field_label:
         - 13 -> Label:  \"Matching and Cost Sharing\"                                       |   Type: Text - Multi-line
         - 14 -> Label:  \"Minimum and Maximum Award\"                                       |   Type: Text - Multi-line
         - 16 -> Label:  \"Funding Details\"                                                 |   Type: Text - Multi-line
-        - 17 -> Label:  \"TFG Notes\"                                                       |   Type: Text - Multi-line
+        - 17 -> Label:  \"TFG Notes (External Notes)\"                                       |   Type: Text - Multi-line
         - 19 -> Label:  \"Rolling Due Date\"                                                |   Type: Checkbox
         - 20 -> Label:  \"Related Federal Department\"                                      |   Type: Text
         - 21 -> Label:  \"Award Information\"                                               |   Type: Text - Multi-line
@@ -49,11 +49,11 @@ lookup_field_label:
         - 41 -> Label:  \"CFDA #\"                                                          |   Type: Text
         - 42 -> Label:  \"Address Letters of Support to:\"                                  |   Type: Text - Multi-line
         - 43 -> Label:  \"Experiences\"                                                     |   Type: Report Link
-        - 45 -> Label:  \"Useful Tips\"                                                     |   Type: Text - Multi-line
+        - 45 -> Label:  \"Useful Tips (Internal Notes)\"                                     |   Type: Text - Multi-line
         - 46 -> Label:  \"Hot Grant\"                                                       |   Type: Checkbox
         - 47 -> Label:  \"Fiscal Year\"                                                     |   Type: Text - Multiple Choice
         - 48 -> Label:  \"Anticipated Award Announcement Date\"                             |   Type: Date
-        - 50 -> Label:  \"Solitication Month (for timeline)\"                               |   Type: Text
+        - 50 -> Label:  \"Solicitation Month (for timeline)\"                               |   Type: Text
         - 51 -> Label:  \"Due Date Month (for timeline)\"                                   |   Type: Text
         - 53 -> Label:  \"Match %\"                                                         |   Type: Text - Multiple Choice
         - 55 -> Label:  \"Award Range\"                                                     |   Type: Text
@@ -161,9 +161,15 @@ lookup_field_label:
         - 254 -> Label: \"Day\"                                                             |   Type: Formula - Numeric
         - 255 -> Label: \"Parent - Anticipated Solicitation Date (Next Year)\"              |   Type: Date
         - 256 -> Label: \"Detailed Summary Formula\"                                        |   Type: Formula - Text
-        - 266 -> Label: \"Award Histroy records\"                                           |   Type: Report Link
+        - 266 -> Label: \"Award History records\"                                           |   Type: Report Link
         - 267 -> Label: \"Add Award History\"                                               |   Type: Formula - URL
         - 268 -> Label: \"Award File URL\"                                                  |   Type: Formula - URL
+        - 269 -> Label: \"Parent - Grant Guide/ Topic2\"                                   |   Type: Multi-select Text
+        - 270 -> Label: \"NOFA - Attachments\"                                             |   Type: File Attachment
+        - 271 -> Label: \"Use Case Topics\"                                                |   Type: Multi-select Text
+        - 272 -> Label: \"Related Earmark\"                                                |   Type: Numeric
+        - 274 -> Label: \"Earmark records\"                                                |   Type: Report Link
+        - 275 -> Label: \"Add Earmark\"                                                    |   Type: Formula - URL
 """
 lookup_method_doc = """
 lookup_method:
@@ -314,7 +320,7 @@ field_mappings = {
     , "13" : "Matching and Cost Sharing"
     , "14" : "Minimum and Maximum Award"
     , "16" : "Funding Details"
-    , "17" : "TFG Notes"
+    , "17" : "TFG Notes (External Notes)"
     , "19" : "Rolling Due Date"
     , "20" : "Related Federal Department"
     , "21" : "Award Information"
@@ -339,11 +345,11 @@ field_mappings = {
     , "41" : "CFDA #"
     , "42" : "Address Letters of Support to:"
     , "43" : "Experiences"
-    , "45" : "Useful Tips"
+    , "45" : "Useful Tips (Internal Notes)"
     , "46" : "Hot Grant"
     , "47" : "Fiscal Year"
     , "48" : "Anticipated Award Announcement Date"
-    , "50" : "Solitication Month (for timeline)"
+    , "50" : "Solicitation Month (for timeline)"
     , "51" : "Due Date Month (for timeline)"
     , "53" : "Match %"
     , "55" : "Award Range"
@@ -451,9 +457,15 @@ field_mappings = {
     , "254" : "Day"
     , "255" : "Parent - Anticipated Solicitation Date (Next Year)"
     , "256" : "Detailed Summary Formula"
-    , "266" : "Award Histroy records"
+    , "266" : "Award History records"
     , "267" : "Add Award History"
     , "268" : "Award File URL"
+    , "269" : "Parent - Grant Guide/ Topic2"
+    , "270" : "NOFA - Attachments"
+    , "271" : "Use Case Topics"
+    , "272" : "Related Earmark"
+    , "274" : "Earmark records"
+    , "275" : "Add Earmark"
 }
 
 
@@ -486,4 +498,5 @@ column_field_values = [
     , 241, 243
     , 251, 252, 253, 254, 255, 256
     , 266, 267, 268
+    , 269, 270, 271, 272, 274, 275
 ]

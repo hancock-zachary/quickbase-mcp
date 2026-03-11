@@ -58,6 +58,8 @@ lookup_field_label:
         - 103 -> Label: \"Related Experience\"                      |   Type: Numeric
         - 105 -> Label: \"Calendar Year\"                           |   Type: Text - Multiple Choice
         - 106 -> Label: \"Detailed Summary Formula\"                |   Type: Formula - Text
+        - 107 -> Label: \"Parent - Grant Guide/ Topic\"            |   Type: Multi-select Text
+        - 108 -> Label: \"TFG Notes External\"                     |   Type: Text - Multi-line
 """
 lookup_method_doc = """
 lookup_method:
@@ -242,6 +244,8 @@ field_mappings = {
     , "103" : "Related Experience"
     , "105" : "Calendar Year"
     , "106" : "Detailed Summary Formula"
+    , "107" : "Parent - Grant Guide/ Topic"
+    , "108" : "TFG Notes External"
 }
 
 
@@ -255,5 +259,5 @@ column_field_values = [
     , 64, 65, 66, 67, 68, 69
     , 70, 71, 72, 73, 74, 75, 78, 79
     , 80, 81, 84, 87, 93, 95, 96, 98, 99
-    , 100, 103, 105, 106
+    , 100, 103, 105, 106, 107, 108
 ]

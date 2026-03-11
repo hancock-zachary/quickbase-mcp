@@ -10,19 +10,10 @@ A Model Context Protocol server that connects Claude Desktop to TFG's Quickbase 
 
 Before starting, ensure you have:
 
-- **Python 3.8+** - [Download here](https://www.python.org/downloads/)
-- **Node.js 18+** - [Download here](https://nodejs.org/en/download)
 - **Claude Desktop** - [Download here](https://claude.ai/download)
 - **TFG Quickbase account** with API access
 
-**Verify installations:**
-```bash
-python --version  # Should show Python 3.8.0 or higher
-node --version    # Should show v18.0.0 or higher
-npm --version     # Should show 9.0.0 or higher
-```
-
-⚠️ **Troubleshooting:** If you see "command not found" errors, the software isn't in your PATH. Reinstall and check "Add to PATH" during installation, then restart your terminal.
+> **Python** is installed automatically by `setup.bat` if it isn't already on your machine.
 
 ---
 
@@ -34,25 +25,7 @@ git clone [repository-url]
 cd quickbase-mcp
 ```
 
-### 2. Create Your `.env` File
-
-Create a file named `.env` in the `quickbase-mcp` directory with your Quickbase credentials:
-
-```env
-REALM_HOSTNAME_QUICKBASE=your-realm-hostname
-API_KEY_QUICKBASE=your-api-key
-APP_ID_TFG_DB=your-app-id
-TABLE_ID_GRANTS_CHILDREN_FEDERAL=table-id-1
-TABLE_ID_GRANTS_CHILDREN_STATE=table-id-2
-TABLE_ID_GRANTS_PARENT=table-id-3
-TABLE_ID_EXPERIENCES=table-id-4
-```
-
-**Finding these values:**
-- Most values are in any Quickbase table URL: `https://[realm-hostname].quickbase.com/nav/app/[app-id]/table/[table-id]`
-- API tokens: Go to Quickbase → My Preferences → My User Information → Manage User Tokens
-
-### 3. Run Automated Setup
+### 2. Run Automated Setup
 
 **Option A: Double-click** `setup.bat` in File Explorer (easiest)
 
@@ -63,12 +36,25 @@ setup.bat
 ```
 
 The script will:
-- Verify Python and Node.js installations
-- Check for your .env file
+- Install Python automatically if it isn't already on your machine
+- Create your `.env` credentials file from the template (if it doesn't exist)
+- Open Notepad so you can add your personal API key
 - Install the uv package manager
 - Create a virtual environment
 - Install all dependencies
 - Configure the MCP server in Claude Desktop
+
+### 3. Add Your API Key
+
+When prompted, Notepad will open with your `.env` file. The shared settings are already filled in — you only need to update:
+
+```env
+API_KEY_QUICKBASE=<replace this with your API key>
+```
+
+**To get your API key:**
+1. Log in to Quickbase
+2. Go to **My Preferences** → **My User Information** → **Manage User Tokens**
 
 ### 4. Restart Claude Desktop
 
@@ -88,13 +74,14 @@ In Claude Desktop:
 
 ```
 quickbase-mcp/
-├── source/
+├── src/
 │   ├── main.py                        # Main MCP server class
 │   ├── grants_federal_children.py     # Federal grants table
 │   ├── grants_state_children.py       # State grants table
 │   ├── grants_parent.py               # Parent grants table
 │   └── experiences.py                 # Experiences table
 ├── .env                               # Your credentials (not in repo)
+├── .env.example                       # Credentials template
 ├── setup.bat                          # Automated setup script
 └── README.md
 ```
@@ -110,7 +97,7 @@ Before deploying changes, test in the dev environment:
 ```bash
 cd quickbase-mcp
 .venv\Scripts\activate
-uv run mcp dev source/main.py
+uv run mcp dev src/main.py
 ```
 
 ### Manual Installation (Advanced)
@@ -118,8 +105,8 @@ uv run mcp dev source/main.py
 If you need to set up manually without `setup.bat`:
 
 1. **Install uv:**
-   ```bash
-   pip install uv
+   ```powershell
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
    ```
 
 2. **Create virtual environment:**
@@ -138,7 +125,7 @@ If you need to set up manually without `setup.bat`:
 4. **Install MCP server:**
    ```bash
    .venv\Scripts\activate
-   uv run mcp install source/main.py
+   uv run mcp install src/main.py
    ```
 
 ---
@@ -161,8 +148,8 @@ Claude will use the MCP tools to query your Quickbase data and provide natural l
 | Issue | Solution |
 |-------|----------|
 | MCP server not showing in Claude | Fully close Claude via Task Manager, then restart |
-| "Command not found" errors | Verify Python/Node.js are in PATH, restart terminal |
-| .env file errors | Check file is named exactly `.env` (no .txt extension) |
+| Python install failed | Run setup.bat as Administrator, or install manually from [python.org](https://www.python.org/downloads/) |
+| .env file errors | Check file is named exactly `.env` (no .txt extension) — setup.bat auto-fixes this |
 | Connection failures | Verify API key is valid in Quickbase user settings |
 
 ---
@@ -178,5 +165,3 @@ Claude will use the MCP tools to query your Quickbase data and provide natural l
 
 **Downloads:**
 - [Claude Desktop](https://claude.ai/download)
-- [Python](https://www.python.org/downloads/)
-- [Node.js](https://nodejs.org/en/download)

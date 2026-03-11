@@ -49,17 +49,20 @@ lookup_field_label:
         - 49 -> Label: \"Add Grant4\"                                       |   Type: Formula - URL
         - 50 -> Label: \"Related State Department\"                         |   Type: Text
         - 51 -> Label: \"Related Agency2\"                                  |   Type: Numeric
-        - 52 -> Label: \"Related Agency2 - State Agency\"                   |   Type: Text
+        - 52 -> Label: \"State Agency2\"                                   |   Type: Text
         - 53 -> Label: \"Grant Pricing Level\"                              |   Type: Text - Multiple Choice
         - 54 -> Label: \"Maximum Application Due Date (Prev + Current FY)\" |   Type: Date
         - 55 -> Label: \"Maximum TFG ID#\"                                  |   Type: Numeric
-        - 56 -> Label: \"Most Recent Grant\"                                |   Type: Multi-select Text
+        - 56 -> Label: \"Most Recent Grant Solicitation\"                   |   Type: Multi-select Text
         - 57 -> Label: \"Most Recent (State)\"                              |   Type: Multi-select Text
         - 58 -> Label: \"Maximum Record ID# (State)\"                       |   Type: Numeric
         - 60 -> Label: \"Average Solicitation Month\"                       |   Type: Numeric
         - 61 -> Label: \"Average Solicitation Day\"                         |   Type: Numeric
         - 62 -> Label: \"Anticipated Solicitation Date (Next Year)\"        |   Type: Formula - Date
         - 63 -> Label: \"# of Grant records\"                               |   Type: Numeric
+        - 64 -> Label: \"Topic(s)\"                                         |   Type: Multi-select Text
+        - 65 -> Label: \"Use Case Topic(s)\"                                |   Type: Multi-select Text
+        - 66 -> Label: \"Notes\"                                            |   Type: Text - Multi-line
 """
 lookup_method_doc = """
 lookup_method:
@@ -235,17 +238,20 @@ field_mappings = {
     , "49" : "Add Grant4"
     , "50" : "Related State Department"
     , "51" : "Related Agency2"
-    , "52" : "Related Agency2 - State Agency"
+    , "52" : "State Agency2"
     , "53" : "Grant Pricing Level"
     , "54" : "Maximum Application Due Date (Prev + Current FY)"
     , "55" : "Maximum TFG ID#"
-    , "56" : "Most Recent Grant"
+    , "56" : "Most Recent Grant Solicitation"
     , "57" : "Most Recent (State)"
     , "58" : "Maximum Record ID# (State)"
     , "60" : "Average Solicitation Month"
     , "61" : "Average Solicitation Day"
     , "62" : "Anticipated Solicitation Date (Next Year)"
     , "63" : "# of Grant records"
+    , "64" : "Topic(s)"
+    , "65" : "Use Case Topic(s)"
+    , "66" : "Notes"
 }
 
 
@@ -258,5 +264,5 @@ column_field_values = [
     , 30, 35, 36, 37, 38, 39
     , 40, 41, 42, 43, 44, 45, 46, 47, 48, 49
     , 50, 51, 52, 53, 54, 55, 56, 57, 58
-    , 60, 61, 62, 63
+    , 60, 61, 62, 63, 64, 65, 66
 ]

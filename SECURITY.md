@@ -11,7 +11,6 @@ We take the security of quickbase-mcp seriously. If you discover a security vuln
 Instead, please report security issues via one of the following methods:
 - Email: zhancock@tfgnet.com
 - Direct message to the repository maintainer: Zachary Hancock
-- Through your organization's internal security reporting channel
 
 ### What to Include
 
@@ -54,7 +53,7 @@ When deploying this MCP server:
 
 ### Environment Security
 
-- Keep Python, Node.js, and all dependencies up to date
+- Keep Python and all dependencies up to date
 - Run the MCP server only on trusted machines
 - Restrict file system access to the quickbase-mcp directory
 - Use Claude Desktop's security features and keep it updated
@@ -74,7 +73,7 @@ When deploying this MCP server:
 
 ## Dependencies
 
-We regularly monitor and update dependencies for security vulnerabilities. If you discover a vulnerability in a dependency, please report it through the channels above.
+If you discover a vulnerability in a dependency, please report it through the channels above.
 
 ## Questions?
 

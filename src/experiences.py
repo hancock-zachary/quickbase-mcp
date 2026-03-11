@@ -26,8 +26,8 @@ lookup_field_label:
         - 71 -> Label:  \"Results (Internal)\"                                      |   Type: Text - Multi-line
         - 72 -> Label:  \"Results (Publishable)\"                                   |   Type: Text - Multi-line
         - 73 -> Label:  \"Level of Contact\"                                        |   Type: Text - Multiple Choice
-        - 79 -> Label:  \"ItFunding\"                                               |   Type: Checkbox
-        - 81 -> Label:  \"ItPolicy/ Legislative\"                                   |   Type: Checkbox
+        - 79 -> Label:  \"ltFunding\"                                               |   Type: Checkbox
+        - 81 -> Label:  \"ltPolicy/ Legislative\"                                   |   Type: Checkbox
         - 82 -> Label:  \"Related Pratice Area\"                                    |   Type: Multi-select Text
         - 85 -> Label:  \"Organizations\"                                           |   Type: Report Link
         - 86 -> Label:  \"Add Organization\"                                        |   Type: Formula - URL
@@ -81,7 +81,7 @@ lookup_field_label:
         - 162 -> Label: \"Fiscal Year\"                                             |   Type: Text - Multiple Choice
         - 163 -> Label: \"Agency - Federal Department\"                             |   Type: Text
         - 164 -> Label: \"Agency Name\"                                             |   Type: Text
-        - 165 -> Label: \"ItGrants\"                                                |   Type: Checkbox
+        - 165 -> Label: \"ltGrants\"                                                |   Type: Checkbox
         - 166 -> Label: \"Appropriating bill\"                                      |   Type: Checkbox
         - 167 -> Label: \"Authorizing bill\"                                        |   Type: Checkbox
         - 168 -> Label: \"Local Match Amount\"                                      |   Type: Currency
@@ -232,9 +232,12 @@ lookup_field_label:
         - 388 -> Label: \"Maximum Related Grant5\"                                  |   Type: Numeric
         - 394 -> Label: \"Detailed Summary Formula\"                                |   Type: Formula - Text
         - 399 -> Label: \"Project Description\"                                     |   Type: Text
-        - 401 -> Label: \"Services Provided\"                                       |   Type: Formula - Multi-select Text
         - 405 -> Label: \"Grant Status\"                                            |   Type: Text
         - 406 -> Label: \"Grant\"                                                   |   Type: Text
+        - 407 -> Label: \"Services Provided\"                                      |   Type: Formula - Multi-select Text
+        - 408 -> Label: \"Related State Department2\"                              |   Type: Numeric
+        - 410 -> Label: \"State Department - Related State\"                       |   Type: Text
+        - 411 -> Label: \"Grant - Federal Agency\"                                 |   Type: Text
 """
 lookup_method_doc = """
 lookup_method:
@@ -387,8 +390,8 @@ field_mappings = {
     , "71" : "Results (Internal)"
     , "72" : "Results (Publishable)"
     , "73" : "Level of Contact"
-    , "79" : "ItFunding"
-    , "81" : "ItPolicy/ Legislative"
+    , "79" : "ltFunding"
+    , "81" : "ltPolicy/ Legislative"
     , "82" : "Related Pratice Area"
     , "85" : "Organizations"
     , "86" : "Add Organization"
@@ -442,7 +445,7 @@ field_mappings = {
     , "162" : "Fiscal Year"
     , "163" : "Agency - Federal Department"
     , "164" : "Agency Name"
-    , "165" : "ItGrants"
+    , "165" : "ltGrants"
     , "166" : "Appropriating bill"
     , "167" : "Authorizing bill"
     , "168" : "Local Match Amount"
@@ -593,9 +596,12 @@ field_mappings = {
     , "388" : "Maximum Related Grant5"
     , "394" : "Detailed Summary Formula"
     , "399" : "Project Description"
-    , "401" : "Services Provided"
     , "405" : "Grant Status"
     , "406" : "Grant"
+    , "407" : "Services Provided"
+    , "408" : "Related State Department2"
+    , "410" : "State Department - Related State"
+    , "411" : "Grant - Federal Agency"
 }
 
 
@@ -641,5 +647,6 @@ column_field_values = [
     , 374, 375, 376, 377, 378, 379
     , 380, 381, 382, 384, 385, 386, 387, 388
     , 394, 399
-    , 401, 405, 406
+    , 405, 406, 407, 408
+    , 410, 411
 ]
