@@ -76,10 +76,14 @@ In Claude Desktop:
 quickbase-mcp/
 ├── src/
 │   ├── main.py                        # Main MCP server class
-│   ├── grants_federal_children.py     # Federal grants table
-│   ├── grants_state_children.py       # State grants table
-│   ├── grants_parent.py               # Parent grants table
-│   └── experiences.py                 # Experiences table
+│   ├── main.py                        # MCP server + query engine
+│   ├── query_docs.py                  # Shared query docs, operators, workflow guidance
+│   └── tables/
+│       ├── grants_federal.py          # Federal grants fields + config
+│       ├── grants_state.py            # State grants fields + config
+│       ├── grants_parent.py           # Parent grants fields + config
+│       ├── experiences.py             # Experiences fields + config
+│       └── earmarks.py               # Placeholder (not yet configured)
 ├── .env                               # Your credentials (not in repo)
 ├── .env.example                       # Credentials template
 ├── setup.bat                          # Automated setup script
