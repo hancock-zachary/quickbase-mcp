@@ -36,10 +36,10 @@ class QuickbaseAPI:
 
     # Table registry — maps internal name to config module
     _TABLE_MODULES = {
-        "grants_federal_children": grants_federal,
-        "grants_state_children":   grants_state,
-        "grants_parent":           grants_parent,
-        "experiences":             experiences,
+        "grants_federal_children": grants_federal
+        , "grants_state_children":   grants_state
+        , "grants_parent":           grants_parent
+        , "experiences":             experiences
     }
 
     def __init__(self) -> None:
@@ -55,9 +55,9 @@ class QuickbaseAPI:
 
         # Validate all required env vars are present at startup
         required = {
-            "REALM_HOSTNAME_QUICKBASE": self.realm_hostname,
-            "API_KEY_QUICKBASE":        self.api_key,
-            "APP_ID_TFG_DB":            self.app_id,
+            "REALM_HOSTNAME_QUICKBASE": self.realm_hostname
+            , "API_KEY_QUICKBASE":        self.api_key
+            , "APP_ID_TFG_DB":            self.app_id
         }
         required.update({mod.TABLE_ENV_KEY: self._table_ids[name]
                          for name, mod in self._TABLE_MODULES.items()})
@@ -119,23 +119,23 @@ class QuickbaseAPI:
 
         # READ-ONLY: URL is always the pinned query endpoint — never changed.
         headers = {
-            "Content-Type":    "application/json",
-            "QB-Realm-Hostname": self.realm_hostname,
-            "User-Agent":      "TFG-Quickbase-MCP/1.0",
-            "Authorization":   f"QB-USER-TOKEN {self.api_key}",
+            "Content-Type":    "application/json"
+            , "QB-Realm-Hostname": self.realm_hostname
+            , "User-Agent":      "TFG-Quickbase-MCP/1.0"
+            , "Authorization":   f"QB-USER-TOKEN {self.api_key}"
         }
         body = {
-            "from":    table_id,
-            "select":  resolved_columns,
-            "where":   where,
-            "options": {"top": top, "skip": skip},
+            "from":    table_id
+            , "select":  resolved_columns
+            , "where":   where
+            , "options": {"top": top, "skip": skip}
         }
 
         response = requests.post(
-            url=_QUICKBASE_QUERY_ENDPOINT,
-            headers=headers,
-            params={"appId": self.app_id},
-            json=body,
+            url=_QUICKBASE_QUERY_ENDPOINT
+            , headers=headers
+            , params={"appId": self.app_id}
+            , json=body
         )
 
         try:
@@ -169,9 +169,9 @@ class QuickbaseAPI:
             transformed.append(row)
 
         return {
-            "data":     transformed,
-            "fields":   response_dict.get("fields", []),
-            "metadata": response_dict.get("metadata", {}),
+            "data":     transformed
+            , "fields":   response_dict.get("fields", [])
+            , "metadata": response_dict.get("metadata", {})
         }
 
 
@@ -189,40 +189,40 @@ mcp = FastMCP("Quickbase API", dependencies=["requests"])
 
 @mcp.tool(description=qb_api.documentation["grants_federal_children"])
 def grants_federal_children(
-    where: str,
-    columns: list = grants_federal.DEFAULT_COLUMNS,
-    top: int = 50,
-    skip: int = 0,
+    where: str
+    , columns: list = grants_federal.DEFAULT_COLUMNS
+    , top: int = 50
+    , skip: int = 0
 ) -> dict:
     return qb_api._query_table("grants_federal_children", where, columns, top, skip)
 
 
 @mcp.tool(description=qb_api.documentation["grants_state_children"])
 def grants_state_children(
-    where: str,
-    columns: list = grants_state.DEFAULT_COLUMNS,
-    top: int = 50,
-    skip: int = 0,
+    where: str
+    , columns: list = grants_state.DEFAULT_COLUMNS
+    , top: int = 50
+    , skip: int = 0
 ) -> dict:
     return qb_api._query_table("grants_state_children", where, columns, top, skip)
 
 
 @mcp.tool(description=qb_api.documentation["grants_parent"])
 def grants_parent(
-    where: str,
-    columns: list = grants_parent.DEFAULT_COLUMNS,
-    top: int = 50,
-    skip: int = 0,
+    where: str
+    , columns: list = grants_parent.DEFAULT_COLUMNS
+    , top: int = 50
+    , skip: int = 0
 ) -> dict:
     return qb_api._query_table("grants_parent", where, columns, top, skip)
 
 
 @mcp.tool(description=qb_api.documentation["experiences"])
 def experiences(
-    where: str,
-    columns: list = experiences.DEFAULT_COLUMNS,
-    top: int = 50,
-    skip: int = 0,
+    where: str
+    , columns: list = experiences.DEFAULT_COLUMNS
+    , top: int = 50
+    , skip: int = 0
 ) -> dict:
     return qb_api._query_table("experiences", where, columns, top, skip)
 

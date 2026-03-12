@@ -179,25 +179,25 @@ Type your question in the ChatGPT chat window. ChatGPT will call the Quickbase t
 
 ## Sample Queries
 
-These work in both Claude Desktop and ChatGPT:
+These work in both Claude Desktop and ChatGPT. Always tell the AI to pull data from Quickbase so it knows to use the connected tools.
 
 **Grant research:**
-- *"What federal grants are currently open for water infrastructure projects?"*
-- *"Show me all hot grants with deadlines in the next 30 days."*
-- *"Find state grants in California related to transportation."*
+- *"Search Quickbase and show me all federal grants currently open for water infrastructure projects."*
+- *"Pull from Quickbase all hot grants with deadlines in the next 30 days."*
+- *"Query Quickbase for state grants in California related to transportation."*
 
 **Client eligibility:**
-- *"Which open federal grants are eligible for local governments?"*
-- *"What grants can a tribal government apply for?"*
+- *"Check Quickbase and tell me which open federal grants are eligible for local governments."*
+- *"Using our Quickbase data, what grants can a tribal government apply for?"*
 
 **Past performance:**
-- *"What experiences does TFG have with DOT grants?"*
-- *"Show me all successful grant writing projects from FY2024."*
-- *"What is TFG's track record with the BUILD program?"*
+- *"Pull from Quickbase all TFG experiences with DOT grants."*
+- *"Search Quickbase for all successful grant writing projects from FY2024."*
+- *"Using Quickbase data, what is TFG's track record with the BUILD program?"*
 
 **Cross-table research:**
-- *"Give me a full landscape of broadband grants — open programs, state options, and TFG's past work in this area."*
-- *"Before pitching FEMA, pull their grant history and any TFG experiences with that agency."*
+- *"Using Quickbase, give me a full landscape of broadband grants — open programs, state options, and TFG's past work in this area."*
+- *"Before pitching FEMA, pull from Quickbase their grant history and any TFG experiences with that agency."*
 
 ---
 

@@ -140,20 +140,25 @@ _WORKFLOW_DOC = """
 Cross-table workflows — chain tools together for deeper research:
 
   TABLE RELATIONSHIPS:
-      grants_federal.TFG ID# (field 3)       links to  experiences via grant name/search
-      grants_federal.Parent (field 148)       links to  grants_parent.Parent (field 6)
-      grants_state.Related Grant (field 12)   links to  grants_federal.TFG ID# (field 3)
-      grants_parent.Record ID# (field 3)      is the parent of multiple federal/state grants
+      grants_federal.Parent (field 148)          links to  grants_parent.Parent (field 6)
+      grants_federal.TFG ID# (field 3)           links to  grants_state via grants_state.Related Grant (field 12)
+      grants_parent.Record ID# (field 3)         is the parent of multiple federal and state grants
+      grants_parent → experiences                via experiences.field 289 (Grant - Parent) CT 'program name'
+      grants_federal → experiences               via experiences.field 406 (Grant) CT 'grant name'
+                                                 or field 291 (Related Grant) numeric match
+      grants_state → experiences                 via experiences.field 374 (Related Grant5) or field 380 (Related Grant6)
 
   WORKFLOW 1 — Grant landscape for a topic or client:
       Step 1: grants_parent   | field 26 (Grant Guide/Topic) HAS 'topic'
-                                → find all programs in this area; note Total Funding Awarded (22)
+                                → find all programs in this area; note Total Funding Awarded (field 22)
       Step 2: grants_federal  | field 82 (Topic) HAS 'topic' AND field 232 (Grant Status) EX 'Open'
                                 → find currently open federal grants
       Step 3: grants_state    | field 29 (Topic) HAS 'topic' AND field 87 (Grant Status) EX 'Open'
                                 → find currently open state grants
-      Step 4: experiences     | field 139 (Related Federal Department) CT 'agency' AND field 160 (Success) EX 1
-                                → show TFG's track record in this area
+      Step 4: experiences     | field 289 (Grant - Parent) CT 'program name' AND field 160 (Success) EX 1
+                                → all TFG wins on this program regardless of grant year
+      Step 5: experiences     | field 139 (Related Federal Department) CT 'agency' AND field 160 (Success) EX 1
+                                → broader TFG track record with this agency
 
   WORKFLOW 2 — Deadline monitoring (weekly grant calendar):
       Step 1: grants_federal  | field 11 (Application Due Date) IR 'this-month' AND field 232 (Grant Status) EX 'Open'
@@ -169,7 +174,7 @@ Cross-table workflows — chain tools together for deeper research:
       Step 2: experiences     | field 139 (Related Federal Department) CT 'department' AND field 160 (Success) EX 1
                                 → past successful project work with this agency
       Step 3: grants_parent   | field 9 (Related Agency) CT 'agency name'
-                                → program-level history and total funding awarded
+                                → program-level summary and total funding awarded
 
   WORKFLOW 4 — Client eligibility screening:
       Step 1: grants_federal  | field 57 (Simple Eligibility) CT 'client type' AND field 232 (Grant Status) EX 'Open'
@@ -180,12 +185,12 @@ Cross-table workflows — chain tools together for deeper research:
                                 → state grants they qualify for
 
   WORKFLOW 5 — Capability statement / past performance:
-      Step 1: experiences     | field 98 (Project Name) CT 'grant program name' AND field 160 (Success) EX 1
-                                → find successful experiences on a specific program
+      Step 1: experiences     | field 289 (Grant - Parent) CT 'program name' AND field 160 (Success) EX 1
+                                → all successful TFG work on a specific grant program across all years
       Step 2: experiences     | field 100 (Related Organization) CT 'client name'
-                                → all TFG work for a specific client
+                                → all TFG work for a specific client organization
       Step 3: experiences     | field 146 (svcGrants) EX 1 AND field 160 (Success) EX 1 AND field 162 (Fiscal Year) EX 'FY2024'
-                                → successful grant work in a given year for a capability statement
+                                → successful grant writing work in a given fiscal year
 """
 
 
