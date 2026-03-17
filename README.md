@@ -144,7 +144,7 @@ In ChatGPT's Developer Mode settings, locate the MCP server configuration and ad
 ```json
 {
   "mcpServers": {
-    "Quickbase API": {
+    "TFG Quickbase": {
       "command": "uv",
       "args": [
         "run",
