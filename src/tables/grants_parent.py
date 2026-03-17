@@ -3,8 +3,34 @@ TABLE_ENV_KEY = "TABLE_ID_GRANTS_PARENT"
 PURPOSE = 'Access TFG program-level grants data in the Quickbase "Grants (Parent)" table. Each record represents a grant program that may have multiple individual grant solicitations in the federal/state children tables.'
 
 DEFAULT_COLUMNS = [
-    3, 6, 9, 10, 15, 16, 21, 22, 23, 35,
-    42, 44, 45, 46, 53, 54, 55, 56, 64, 65, 66,
+    # Identity
+    3,   # Record ID#
+    6,   # Parent (program name)
+    # Agency & department
+    9,   # Related Agency
+    10,  # Related Federal Department
+    15,  # State Department
+    16,  # State Agency
+    # Program summary & topics
+    21,  # Program Summary
+    26,  # Grant Guide / Topic
+    44,  # Grant - Topic
+    64,  # Topic(s)
+    65,  # Use Case Topic(s)
+    # TFG track record
+    35,  # Hot Grants
+    36,  # Successful Grants
+    22,  # Total Funding Awarded
+    23,  # Total Number of Projects
+    # Eligibility
+    42,  # Eligible Applicants
+    # Dates & planning
+    45,  # Minimum Solicitation Released
+    46,  # Maximum Application Due Date
+    62,  # Anticipated Solicitation Date (Next Year)
+    56,  # Most Recent Grant Solicitation
+    # Notes
+    66,  # Notes
 ]
 
 # FIELDS: {field_id: (label, type)}

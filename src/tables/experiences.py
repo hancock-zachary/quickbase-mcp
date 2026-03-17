@@ -3,7 +3,31 @@ TABLE_ENV_KEY = "TABLE_ID_EXPERIENCES"
 PURPOSE = 'Access TFG client experience and project data in the Quickbase "Experiences" table. Each record represents a specific engagement or project TFG has completed for a client, including grant work, advocacy, appropriations, and consulting.'
 
 DEFAULT_COLUMNS = [
-    3, 97, 98, 99, 100, 139, 157, 160, 162, 173, 174, 232, 384, 394,
+    # Identity
+    3,   # TFG People ID#
+    # Client & project
+    100, # Related Organization (client name)
+    98,  # Project Name
+    # Agency & grant program
+    53,  # Agency
+    66,  # Federal Department
+    139, # Related Federal Department
+    406, # Grant (specific solicitation name)
+    289, # Grant - Parent (program name)
+    # What TFG did & outcome
+    157, # Short description of task
+    394, # Detailed Summary Formula
+    407, # Services Provided
+    217, # TFG Service Area
+    160, # Success
+    384, # Status
+    # When
+    161, # Calendar Year
+    162, # Fiscal Year
+    # Financials
+    173, # Grant Request
+    174, # Grant Amount
+    232, # Grant or Loan
 ]
 
 # FIELDS: {field_id: (label, type)}

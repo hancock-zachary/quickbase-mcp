@@ -143,10 +143,16 @@ Cross-table workflows — chain tools together for deeper research:
       grants_federal.Parent (field 148)          links to  grants_parent.Parent (field 6)
       grants_federal.TFG ID# (field 3)           links to  grants_state via grants_state.Related Grant (field 12)
       grants_parent.Record ID# (field 3)         is the parent of multiple federal and state grants
+
       grants_parent → experiences                via experiences.field 289 (Grant - Parent) CT 'program name'
+                                                 or experiences.field 302 (Related Parent) CT 'program name'
       grants_federal → experiences               via experiences.field 406 (Grant) CT 'grant name'
-                                                 or field 291 (Related Grant) numeric match
+                                                 or experiences.field 291 (Related Grant) numeric match
       grants_state → experiences                 via experiences.field 374 (Related Grant5) or field 380 (Related Grant6)
+
+  NOTE: Award History and Earmark (Grant Application) tables exist in Quickbase but are
+  not actively populated. Do not suggest querying them for historical funding data or
+  earmark tracking — use the experiences table instead.
 
   WORKFLOW 1 — Grant landscape for a topic or client:
       Step 1: grants_parent   | field 26 (Grant Guide/Topic) HAS 'topic'

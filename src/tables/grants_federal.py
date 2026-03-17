@@ -3,9 +3,40 @@ TABLE_ENV_KEY = "TABLE_ID_GRANTS_CHILDREN_FEDERAL"
 PURPOSE = 'Access TFG federal grants research data in the Quickbase "Grants (Children) Federal" table.'
 
 DEFAULT_COLUMNS = [
-    3, 7, 8, 9, 10, 11, 12, 13, 16, 17, 19, 22, 24, 25, 26,
-    45, 46, 47, 53, 55, 56, 57, 59, 62, 77, 82, 85, 125, 132,
-    148, 152, 153, 181, 186, 188, 194, 196, 210, 215, 216, 232, 271,
+    # Identity & status
+    3,   # TFG ID#
+    8,   # Grant (name)
+    232, # Grant Status
+    46,  # Hot Grant
+    77,  # Upcoming Grant
+    188, # Is this program new?
+    # Agency & department
+    7,   # Federal Department
+    132, # Federal Agency
+    # Dates
+    10,  # Solicitation Released
+    11,  # Application Due Date
+    19,  # Rolling Due Date
+    47,  # Fiscal Year
+    # Topic & summary (concise versions preferred over long-form)
+    82,  # Topic
+    271, # Use Case Topics
+    59,  # Simple Summary
+    57,  # Simple Eligibility
+    125, # Simple Funding
+    # Funding & match
+    55,  # Award Range
+    56,  # Total Funding
+    53,  # Match %
+    153, # Match Required?
+    62,  # Grant Level
+    # Program context
+    148, # Parent program
+    # Current political/legislative context
+    196, # Trump Administration notes
+    # Links & notes
+    25,  # Link to background information
+    17,  # TFG Notes (External Notes)
 ]
 
 # FIELDS: {field_id: (label, type)}

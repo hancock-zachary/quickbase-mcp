@@ -3,8 +3,35 @@ TABLE_ENV_KEY = "TABLE_ID_GRANTS_CHILDREN_STATE"
 PURPOSE = 'Access TFG state grants data in the Quickbase "Grants (Children) State" table.'
 
 DEFAULT_COLUMNS = [
-    3, 10, 13, 14, 15, 18, 22, 23, 26, 41,
-    64, 66, 67, 68, 71, 73, 74, 75, 78, 87, 93, 95, 96, 107, 108,
+    # Identity & status
+    3,   # Record ID#
+    10,  # Grant (name)
+    87,  # Grant Status
+    # Dates
+    13,  # Application Due Date
+    14,  # Solicitation Released
+    15,  # Rolling Due Date
+    96,  # Anticipated Due Date
+    26,  # Grant - Fiscal Year
+    # Geography & agency
+    22,  # Related State
+    23,  # State Name
+    41,  # Related State Department
+    65,  # State Agency (text label, not numeric key)
+    # Topic & summary
+    29,  # Topic
+    107, # Parent - Grant Guide / Topic
+    18,  # Parent program
+    68,  # Simple Summary
+    67,  # Simple Eligibility
+    66,  # Simple Funding
+    # Funding & match
+    71,  # Award Range
+    93,  # Total Funding
+    78,  # Match %
+    # Notes
+    73,  # TFG Notes
+    108, # TFG Notes External
 ]
 
 # FIELDS: {field_id: (label, type)}
