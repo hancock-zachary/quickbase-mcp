@@ -120,7 +120,7 @@ Type your question directly in the Claude chat window. Claude will automatically
 
 ---
 
-## Step 2B — Connect to ChatGPT
+## Step 2B — Connect to ChatGPT Desktop
 
 > **Complete [Step 1](#step-1--install-the-server-required-for-both-platforms) before continuing.**
 
