@@ -30,7 +30,7 @@ Before starting, ensure you have:
 - **A TFG Quickbase account** with API access
 - **An AI platform** to connect to:
   - [Claude Desktop](https://claude.ai/download) — any plan
-  - [ChatGPT](https://chat.openai.com) — Plus, Pro, Business, Enterprise, or Edu subscription required
+  - [ChatGPT Desktop](https://chatgpt.com/download/) — Plus, Pro, Business, Enterprise, or Edu subscription required
 
 > **Python** is installed automatically during setup if it isn't already on your machine.
 
