@@ -116,13 +116,13 @@ Type your question directly in the Claude chat window. Claude will automatically
 
 ---
 
-## Step 2B — Connect to ChatGPT
+## Step 2B — Connect to ChatGPT Desktop
 
 > **Complete [Step 1](#step-1--install-the-server-required-for-both-platforms) before continuing.**
 
 ChatGPT supports MCP via **Developer Mode**. No additional code or API changes are required — the same server installed in Step 1 works with ChatGPT.
 
-**Requirement:** ChatGPT Plus, Pro, Business, Enterprise, or Education subscription.
+**Requirement:** ChatGPT Plus, Pro, Business, Enterprise, or Education subscription. ChatGPT Desktop app is required to run the MCP.
 
 ### 1. Enable Developer Mode in ChatGPT
 
