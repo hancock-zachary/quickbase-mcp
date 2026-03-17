@@ -30,7 +30,7 @@ Before starting, ensure you have:
 - **A TFG Quickbase account** with API access
 - **An AI platform** to connect to:
   - [Claude Desktop](https://claude.ai/download) — any plan
-  - [ChatGPT](https://chat.openai.com) — Plus, Pro, Business, Enterprise, or Edu subscription required
+  - [ChatGPT Desktop](https://openai.com/chatgpt/download/) — Plus, Pro, Business, Enterprise, or Edu subscription required. **Note: MCP requires the ChatGPT Desktop app — the web version does not support it.**
 
 > **Python** is installed automatically during setup if it isn't already on your machine.
 
@@ -40,45 +40,49 @@ Before starting, ensure you have:
 
 This step is the same whether you're connecting to Claude Desktop or ChatGPT. It installs the MCP server on your machine and sets up your Quickbase credentials.
 
-### 1. Clone the Repository
+### 1. Download the Files
 
-```bash
-git clone [repository-url]
-cd quickbase-mcp
+No Git or command line needed for this step.
+
+1. Go to the repository page on GitHub
+2. Click the green **Code** button → **Download ZIP**
+3. Once downloaded, right-click the ZIP file → **Extract All**
+4. When asked where to extract, choose **Documents** and click **Extract**
+
+You should now have a folder at:
+```
+C:\Users\<your-username>\Documents\quickbase-mcp
 ```
 
-### 2. Run Automated Setup
+### 2. Set Up Your Credentials File
 
-**Option A: Double-click** `setup.bat` in File Explorer (easiest)
+The repository includes a template credentials file called `.env.example`. You need to make a copy of it named `.env` and add your API key to it.
 
-**Option B: Command Prompt**
-```bash
-cd quickbase-mcp
-setup.bat
-```
+1. Open the `quickbase-mcp` folder in File Explorer
+2. Find the file named `.env.example`
+3. Make a copy of it (right-click → **Copy**, then right-click in the same folder → **Paste**)
+4. Rename the copy from `.env.example - Copy` to `.env`
+   - If Windows adds `.txt` to the end (making it `.env.txt`), rename it again to remove the `.txt`
+5. Open `.env` in Notepad and find this line:
+   ```
+   API_KEY_QUICKBASE=<replace this with your API key>
+   ```
+6. Replace `<replace this with your API key>` with your actual key and save the file
+
+**To get your Quickbase API key:**
+1. Log in to Quickbase
+2. Go to **Profile and preferences** → **Profile** → **My User Information** → **Manage User Tokens**
+3. Create a new token or copy an existing one
+
+### 3. Run Automated Setup
+
+**Double-click** `setup.bat` in the `quickbase-mcp` folder.
 
 The script will:
 - Install Python automatically if it isn't already on your machine
-- Create your `.env` credentials file from the template
-- Open Notepad so you can enter your personal API key
 - Install the uv package manager
 - Create a virtual environment and install all dependencies
 - Configure the MCP server for Claude Desktop (if installed)
-
-### 3. Add Your API Key
-
-When Notepad opens with your `.env` file, the shared settings are already filled in. You only need to update one line:
-
-```env
-API_KEY_QUICKBASE=<replace this with your API key>
-```
-
-**To get your API key:**
-1. Log in to Quickbase
-2. Go to **My Preferences** → **My User Information** → **Manage User Tokens**
-3. Create a new token or copy an existing one
-
-Save the file and close Notepad when done.
 
 ---
 
@@ -122,12 +126,14 @@ Type your question directly in the Claude chat window. Claude will automatically
 
 ChatGPT supports MCP via **Developer Mode**. No additional code or API changes are required — the same server installed in Step 1 works with ChatGPT.
 
-**Requirement:** ChatGPT Plus, Pro, Business, Enterprise, or Education subscription.
+**Requirements:**
+- ChatGPT Plus, Pro, Business, Enterprise, or Education subscription
+- The **ChatGPT Desktop app** — [download here](https://openai.com/chatgpt/download/). The web version at chat.openai.com does **not** support MCP.
 
-### 1. Enable Developer Mode in ChatGPT
+### 1. Enable Developer Mode in ChatGPT Desktop
 
-1. Open [chat.openai.com](https://chat.openai.com) and log in
-2. Click your profile icon in the top-right corner → **Settings**
+1. Open the **ChatGPT Desktop app** (not the website)
+2. Click your profile icon → **Settings**
 3. Navigate to **Apps** → **Advanced settings** section
 4. Toggle **Developer Mode** on
 
@@ -143,14 +149,14 @@ In ChatGPT's Developer Mode settings, locate the MCP server configuration and ad
       "args": [
         "run",
         "python",
-        "C:\\Users\\<your-username>\\Documents\\GitHub\\quickbase-mcp\\src\\main.py"
+        "C:\\Users\\<your-username>\\Documents\\quickbase-mcp\\src\\main.py"
       ]
     }
   }
 }
 ```
 
-> **Important:** Replace `<your-username>` with your actual Windows username (e.g., `jsmith`). The full path must match exactly where you cloned the repository in Step 1.
+> **Important:** Replace `<your-username>` with your actual Windows username (e.g., `jsmith`). If you extracted the ZIP to a different location in Step 1, update the path to match.
 
 **To find your username:** Open File Explorer — it appears in the left panel under `C:\Users\`.
 
@@ -163,7 +169,7 @@ After saving, the following four tools should appear in ChatGPT's tool list:
 - `grants_parent` — Program-level grant data
 - `experiences` — TFG client project history
 
-If they don't appear, restart your browser and check that the path in the config exactly matches the location of `main.py` on your machine.
+If they don't appear, restart the ChatGPT Desktop app and check that the path in the config exactly matches the location of `main.py` on your machine.
 
 ### 4. Start Querying
 
@@ -288,8 +294,8 @@ If you need to set up manually without `setup.bat`:
 | Issue | Solution |
 |-------|----------|
 | MCP server not showing in Claude | Fully close Claude via Task Manager, then restart |
-| MCP tools not appearing in ChatGPT | Check the file path in your config exactly matches `main.py` on your machine; restart your browser |
-| ChatGPT Developer Mode not visible | Confirm you have a Plus, Pro, Business, Enterprise, or Edu subscription |
+| MCP tools not appearing in ChatGPT | Check the file path in your config exactly matches `main.py` on your machine; restart the ChatGPT Desktop app |
+| ChatGPT Developer Mode not visible | Confirm you are using the **Desktop app** (not the website) and have a Plus, Pro, Business, Enterprise, or Edu subscription |
 | Python install failed | Run `setup.bat` as Administrator, or install manually from [python.org](https://www.python.org/downloads/) |
 | `.env` file errors | Confirm the file is named exactly `.env` (no `.txt` extension) — `setup.bat` auto-fixes this |
 | Connection failures / no data returned | Verify your API key is valid in Quickbase under My User Information → Manage User Tokens |
@@ -307,4 +313,4 @@ If you need to set up manually without `setup.bat`:
 
 **Downloads:**
 - [Claude Desktop](https://claude.ai/download)
-- [ChatGPT](https://chat.openai.com)
+- [ChatGPT Desktop](https://openai.com/chatgpt/download/)
